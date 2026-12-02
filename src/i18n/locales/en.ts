@@ -36,5 +36,16 @@ export default {
     reshuffle: "Shuffle again",
     cardBackLabel: "{{type}} card, face down. Tap to flip it.",
     cardFrontLabel: "{{type}} card: {{question}}",
+    rotate: "Turn the screen to the other side of the table",
+  },
+  history: {
+    title: "Seen cards",
+    subtitle_one: "{{count}} card, most recent first",
+    subtitle_other: "{{count}} cards, most recent first",
+    emptyTitle: "No cards yet",
+    emptyBody: "Cards you flip will show up here.",
+    clear: "Clear",
+    clearConfirmTitle: "Clear the seen cards history?",
+    open: "See seen cards ({{count}})",
   },
 };

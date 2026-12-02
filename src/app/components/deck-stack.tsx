@@ -14,6 +14,7 @@ import { scheduleOnRN } from "react-native-worklets";
 
 import { BorderRadius, CardColors } from "@/constants/theme";
 import { getCardTypeLabel, type Card } from "@/data/cards";
+import { useOrientation } from "@/game/orientation-context";
 
 import { CardBack, CardFront } from "./card-faces";
 
@@ -111,6 +112,7 @@ type TopCardProps = Readonly<{
 
 function TopCard({ card, width, height, progress, onSwiped, onFlipChange }: TopCardProps) {
   const { t } = useTranslation();
+  const { gestureSign } = useOrientation();
   const [flipped, setFlipped] = useState(false);
   const rotation = useSharedValue(0);
   const translateX = useSharedValue(0);
@@ -130,15 +132,16 @@ function TopCard({ card, width, height, progress, onSwiped, onFlipChange }: TopC
   const pan = Gesture.Pan()
     .activeOffsetX([-12, 12])
     .onUpdate((e) => {
-      translateX.value = e.translationX;
-      translateY.value = e.translationY * 0.2;
+      // Con la app girada, el gesto llega en coordenadas de la pantalla física.
+      translateX.value = e.translationX * gestureSign;
+      translateY.value = e.translationY * gestureSign * 0.2;
       progress.value = Math.min(Math.abs(e.translationX) / threshold, 1);
     })
     .onEnd((e) => {
       const shouldExit =
         Math.abs(e.translationX) > threshold || Math.abs(e.velocityX) > 800;
       if (shouldExit) {
-        const direction = Math.sign(e.translationX || e.velocityX);
+        const direction = Math.sign(e.translationX || e.velocityX) * gestureSign;
         progress.value = withTiming(1, { duration: 220 });
         translateX.value = withTiming(direction * exitDistance, { duration: 220 }, (finished) => {
           if (finished) scheduleOnRN(onSwiped);

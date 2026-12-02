@@ -29,7 +29,8 @@ src/
 ├── app/               # Expo Router pages (file-based routing)
 │   ├── _layout.tsx    # Root layout (fonts, gesture handler, safe area)
 │   ├── index.tsx      # Game screen: type filter + card deck
-│   └── components/    # Game-only components (deck stack, card faces, illustrations)
+│   ├── history.tsx    # Seen cards (session history)
+│   └── components/    # Screen components (deck stack, card faces, illustrations, history row)
 ├── components/
 │   ├── atoms/         # Truly generic primitives: Button, Typography, Badge, Avatar, Icon, etc.
 │   ├── molecules/     # Truly generic composed components (no screen-specific logic)
@@ -39,6 +40,9 @@ src/
 ├── data/
 │   ├── cards.json     # Card questions grouped by type — edit questions here
 │   └── cards.ts       # Typed card list, shuffle and deck builder
+├── game/
+│   ├── history-context.tsx      # Persisted history of flipped cards (AsyncStorage; HistoryProvider / useHistory)
+│   └── orientation-context.tsx  # 180° "table mode" rotation of the whole app (OrientationProvider / useOrientation)
 ├── i18n/              # i18next setup + es/en UI strings (app starts in Spanish)
 └── hooks/             # use-theme, use-color-scheme (follows the system theme)
 ```

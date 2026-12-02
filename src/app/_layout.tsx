@@ -6,6 +6,8 @@ import { StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { HistoryProvider } from "@/game/history-context";
+import { OrientationProvider, useOrientation } from "@/game/orientation-context";
 import { useTheme } from "@/hooks/use-theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import "@/i18n";
@@ -24,6 +26,7 @@ function AppReady() {
   });
   const scheme = useColorScheme();
   const theme = useTheme();
+  const { flipped } = useOrientation();
   const ready = fontsLoaded;
 
   useEffect(() => {
@@ -34,7 +37,8 @@ function AppReady() {
 
   return (
     <>
-      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+      {/* Girada, la barra de estado quedaría abajo y al revés: se oculta. */}
+      <StatusBar style={scheme === "dark" ? "light" : "dark"} hidden={flipped} />
       <Stack
         screenOptions={{
           headerShown: false,
@@ -49,7 +53,11 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
-        <AppReady />
+        <HistoryProvider>
+          <OrientationProvider>
+            <AppReady />
+          </OrientationProvider>
+        </HistoryProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

@@ -36,5 +36,16 @@ export default {
     reshuffle: "Mezclar de nuevo",
     cardBackLabel: "Carta de {{type}}, boca abajo. Tocá para darla vuelta.",
     cardFrontLabel: "Carta de {{type}}: {{question}}",
+    rotate: "Girar la pantalla hacia el otro lado de la mesa",
+  },
+  history: {
+    title: "Cartas vistas",
+    subtitle_one: "{{count}} carta, la más reciente arriba",
+    subtitle_other: "{{count}} cartas, la más reciente arriba",
+    emptyTitle: "Todavía no salió ninguna carta",
+    emptyBody: "Las cartas que des vuelta van a aparecer acá.",
+    clear: "Borrar",
+    clearConfirmTitle: "¿Borrar el historial de cartas vistas?",
+    open: "Ver cartas vistas ({{count}})",
   },
 };

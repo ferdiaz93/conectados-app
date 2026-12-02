@@ -1,4 +1,4 @@
-import { Modal, Pressable, StyleSheet, View } from "react-native";
+import { Modal, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 
 import { Button } from "@/components/atoms/button";
 import { Typography } from "@/components/atoms/typography";
@@ -20,6 +20,8 @@ export type ConfirmDialogProps = Readonly<{
   loading?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
+  /** Extra style for the centered card (e.g. a transform). */
+  cardStyle?: StyleProp<ViewStyle>;
 }>;
 
 /** Card centrada confirmar / cancelar (Ajustes, salir de un flujo, borrar). */
@@ -32,6 +34,7 @@ export function ConfirmDialog({
   loading = false,
   onConfirm,
   onCancel,
+  cardStyle,
 }: ConfirmDialogProps) {
   const theme = useTheme();
 
@@ -47,7 +50,7 @@ export function ConfirmDialog({
         onPress={onCancel}
       >
         <Pressable
-          style={[styles.card, { backgroundColor: theme.background }]}
+          style={[styles.card, { backgroundColor: theme.background }, cardStyle]}
           onPress={(event) => event.stopPropagation()}
         >
           <View style={styles.copy}>

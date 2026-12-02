@@ -33,6 +33,8 @@ export type IconButtonProps = {
   iconSize?: number;
   /** Style applied to the outer `Pressable`. */
   style?: StyleProp<ViewStyle>;
+  /** Label for screen readers (the button has no visible text). */
+  accessibilityLabel?: string;
 };
 
 /**
@@ -58,6 +60,7 @@ export function IconButton({
   size = 36,
   iconSize = 18,
   style,
+  accessibilityLabel,
 }: Readonly<IconButtonProps>) {
   const theme = useTheme();
 
@@ -83,6 +86,8 @@ export function IconButton({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      hitSlop={8}
       style={({ pressed }) => [pressed && styles.pressed, style]}
     >
       <View

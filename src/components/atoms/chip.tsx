@@ -37,6 +37,8 @@ export type ChipProps = {
   variant?: ChipVariant;
   /** Optional heroicon rendered to the left of the label. */
   leftIcon?: HeroIconComponent;
+  /** Screen reader label; defaults to `label`. */
+  accessibilityLabel?: string;
   /** Style applied to the `Pressable`. */
   style?: StyleProp<ViewStyle>;
 };
@@ -60,6 +62,7 @@ export function Chip({
   onPress,
   variant = "default",
   leftIcon,
+  accessibilityLabel,
   style,
 }: ChipProps) {
   const theme = useTheme();
@@ -131,6 +134,9 @@ export function Chip({
   return (
     <Pressable
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ selected }}
       style={({ pressed }) => [
         styles.base,
         { backgroundColor: bgColor, borderColor },

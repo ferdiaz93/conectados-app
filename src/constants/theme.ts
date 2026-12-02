@@ -12,7 +12,7 @@ export const Colors = {
     // Actions
     primary: "#18181B",
     primaryText: "#F5F4F0",
-    secondary: "#229EBC",
+    secondary: "#5E7385",
     secondaryText: "#FFFFFF",
     // Fixed dark-navy action fill (e.g. a secondary destructive button) —
     // intentionally the same in light and dark mode, unlike textPrimary.
@@ -52,7 +52,7 @@ export const Colors = {
     // Actions
     primary: "#F5F4F0",
     primaryText: "#18181B",
-    secondary: "#229EBC",
+    secondary: "#5E7385",
     secondaryText: "#FFFFFF",
     // Fixed dark-navy action fill (e.g. a secondary destructive button) —
     // intentionally the same in light and dark mode, unlike textPrimary.
