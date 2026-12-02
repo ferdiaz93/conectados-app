@@ -14,7 +14,7 @@
       "backgroundColor": "#F2EFEA"
     },
     "ios": {
-      "bundleIdentifier": "com.conectados.app",
+      "bundleIdentifier": "com.ferdiaz93.conectados",
       "backgroundColor": "#F2EFEA",
       "config": {
         "usesNonExemptEncryption": false
@@ -47,7 +47,7 @@
       "reactCompiler": true
     },
     "android": {
-      "package": "com.conectados.app",
+      "package": "com.ferdiaz93.conectados",
       "backgroundColor": "#F2EFEA",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
