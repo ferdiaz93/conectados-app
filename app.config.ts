@@ -6,19 +6,13 @@ const config: ExpoConfig = {
   ...(appJson.expo as ExpoConfig),
   ios: {
     ...appJson.expo.ios,
-    appleTeamId: 'SLCYWP266Y',
+    // Personal Team (cuenta gratuita): sirve para simulador y tu iPhone,
+    // no para TestFlight / App Store.
+    appleTeamId: 'D883C55XK7',
   },
   android: {
     ...appJson.expo.android,
   } as ExpoConfig['android'],
-  extra: {
-    eas: {
-      projectId: 'e38db8ec-839b-4d53-ad29-95e379e4e10d',
-      backEnd: process.env.BACKEND_URL,
-      termsUrl: process.env.TERMS_URL,
-      privacyUrl: process.env.PRIVACY_URL,
-    },
-  },
 };
 
 export default config;

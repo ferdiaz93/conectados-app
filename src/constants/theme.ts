@@ -10,20 +10,20 @@ import { Platform } from "react-native";
 export const Colors = {
   light: {
     // Actions
-    primary: "#FA8518",
-    primaryText: "#FFFFFF",
+    primary: "#18181B",
+    primaryText: "#F5F4F0",
     secondary: "#229EBC",
     secondaryText: "#FFFFFF",
     // Fixed dark-navy action fill (e.g. a secondary destructive button) —
     // intentionally the same in light and dark mode, unlike textPrimary.
     inkAction: "#033046",
     // Text
-    textPrimary: "#033046",
+    textPrimary: "#18181B",
     textSecondary: "#60646C",
     textTertiary: "#9EA3AC",
     // Surfaces
-    background: "#FFFFFF",
-    surface: "#F0F0F3",
+    background: "#F2EFEA",
+    surface: "#E6E2DB",
     surfaceRaised: "#E0E1E6",
     searchSurface: "#F9ECE0",
     // Structural
@@ -50,8 +50,8 @@ export const Colors = {
   },
   dark: {
     // Actions
-    primary: "#FA8518",
-    primaryText: "#FFFFFF",
+    primary: "#F5F4F0",
+    primaryText: "#18181B",
     secondary: "#229EBC",
     secondaryText: "#FFFFFF",
     // Fixed dark-navy action fill (e.g. a secondary destructive button) —
@@ -62,7 +62,7 @@ export const Colors = {
     textSecondary: "#B0B4BA",
     textTertiary: "#6B7280",
     // Surfaces
-    background: "#000000",
+    background: "#121214",
     surface: "#212225",
     surfaceRaised: "#2E3135",
     searchSurface: "#3A322C",
@@ -87,6 +87,33 @@ export const Colors = {
     modalityIndoor: "#F4B44A",
     // Rating stars (Figma)
     star: "#FFB722",
+  },
+} as const;
+
+/**
+ * Colores de las cartas del juego. Son fijos (no cambian con dark mode):
+ * imitan una carta impresa, así que se ven igual en ambos temas.
+ */
+export const CardColors = {
+  ink: "#141414",
+  paper: "#F5F4F0",
+  types: {
+    presentacion: {
+      gradient: ["#9AA2E8", "#6FC6B8", "#8A93DC"],
+      accent: "#7F8BDB",
+    },
+    descomprimir: {
+      gradient: ["#A2A8E6", "#C995D6", "#BE88CF"],
+      accent: "#B98ACB",
+    },
+    perspectivas: {
+      gradient: ["#5BBFAA", "#6D8C9E", "#5A6389"],
+      accent: "#5BAE9F",
+    },
+    profundidad: {
+      gradient: ["#F2A396", "#F5B1A6", "#F0E6A2"],
+      accent: "#EE9C8E",
+    },
   },
 } as const;
 
@@ -316,6 +343,10 @@ export const IconSize = {
   xlarge: 24,
   xxlarge: 32,
 } as const;
+
+/** Proporción alto/ancho de una carta (similar a una carta de póker). */
+export const CardAspectRatio = 1.42;
+export const CardMaxWidth = 340;
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;

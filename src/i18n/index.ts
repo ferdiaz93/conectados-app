@@ -1,4 +1,3 @@
-import * as Localization from 'expo-localization';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
@@ -10,20 +9,13 @@ export type AppLocale = (typeof SUPPORTED_LOCALES)[number];
 
 const DEFAULT_LOCALE: AppLocale = 'es';
 
-function resolveDeviceLocale(): AppLocale {
-  const deviceCode = Localization.getLocales()[0]?.languageCode;
-  if (deviceCode && SUPPORTED_LOCALES.includes(deviceCode as AppLocale)) {
-    return deviceCode as AppLocale;
-  }
-  return DEFAULT_LOCALE;
-}
-
 i18n.use(initReactI18next).init({
   resources: {
     es: { translation: es },
     en: { translation: en },
   },
-  lng: resolveDeviceLocale(),
+  // Las preguntas están en español, así que la app arranca en español.
+  lng: DEFAULT_LOCALE,
   fallbackLng: DEFAULT_LOCALE,
   interpolation: {
     escapeValue: false,

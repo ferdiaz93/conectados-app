@@ -27,7 +27,3 @@ export type { ImageCarouselProps } from "./image-carousel";
 
 export { StickyBottomBar } from "./sticky-bottom-bar";
 export type { StickyBottomBarProps } from "./sticky-bottom-bar";
-
-export * from "./auth";
-export * from "./onboarding";
-

@@ -15,6 +15,7 @@ import { ChevronDownIcon } from "react-native-heroicons/outline";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { BorderRadius, FontSize, Fonts, InputHeight, Spacing } from "@/constants/theme";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTheme } from "@/hooks/use-theme";
 import { Typography } from "./typography";
 
@@ -53,6 +54,7 @@ export function DatePicker({
   ...pickerProps
 }: DatePickerProps) {
   const theme = useTheme();
+  const scheme = useColorScheme();
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Date | undefined>(value);
@@ -192,7 +194,7 @@ export function DatePicker({
               display="spinner"
               onChange={handleChange}
               textColor={theme.textPrimary}
-              themeVariant={theme.background === "#000000" ? "dark" : "light"}
+              themeVariant={scheme}
               style={styles.picker}
             />
           </View>

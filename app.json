@@ -1,22 +1,21 @@
 {
   "expo": {
-    "owner": "vadiun",
-    "name": "Tripxo",
-    "slug": "tripxo",
+    "name": "Conectados",
+    "slug": "conectados",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "tripxo",
+    "scheme": "conectados",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#FFFFFF",
+    "backgroundColor": "#F2EFEA",
     "splash": {
-      "image": "./assets/images/logo.png",
+      "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#FFFFFF"
+      "backgroundColor": "#F2EFEA"
     },
     "ios": {
-      "bundleIdentifier": "com.tripxoapp.app",
-      "backgroundColor": "#FFFFFF",
+      "bundleIdentifier": "com.conectados.app",
+      "backgroundColor": "#F2EFEA",
       "config": {
         "usesNonExemptEncryption": false
       }
@@ -28,13 +27,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FFFFFF",
-          "image": "./assets/images/logo.png",
+          "backgroundColor": "#F2EFEA",
+          "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "dark": {
-            "backgroundColor": "#FFFFFF",
-            "image": "./assets/images/logo.png",
+            "backgroundColor": "#121214",
+            "image": "./assets/images/splash-icon-dark.png",
             "imageWidth": 200,
             "resizeMode": "contain"
           }
@@ -48,11 +47,11 @@
       "reactCompiler": true
     },
     "android": {
-      "package": "com.tripxoapp.app",
-      "backgroundColor": "#FFFFFF",
+      "package": "com.conectados.app",
+      "backgroundColor": "#F2EFEA",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/icon.png",
-        "backgroundColor": "#FFFFFF"
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#C995D6"
       }
     }
   }

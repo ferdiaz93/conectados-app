@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Spacing } from '@/constants/theme';
-import { Chip } from '@/components/atoms/chip';
+import { Chip, type ChipVariant } from '@/components/atoms/chip';
 
 export type FilterChip = {
   key: string;
@@ -12,10 +12,12 @@ export type FilterChipsProps = {
   chips: FilterChip[];
   activeKey: string;
   onSelect: (key: string) => void;
+  /** Visual style of every chip. Defaults to `'default'`. */
+  variant?: ChipVariant;
   style?: StyleProp<ViewStyle>;
 };
 
-export function FilterChips({ chips, activeKey, onSelect, style }: FilterChipsProps) {
+export function FilterChips({ chips, activeKey, onSelect, variant, style }: FilterChipsProps) {
   return (
     <ScrollView
       horizontal
@@ -27,6 +29,7 @@ export function FilterChips({ chips, activeKey, onSelect, style }: FilterChipsPr
           key={chip.key}
           label={chip.label}
           selected={chip.key === activeKey}
+          variant={variant}
           onPress={() => onSelect(chip.key)}
         />
       ))}

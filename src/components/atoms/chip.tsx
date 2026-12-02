@@ -64,7 +64,7 @@ export function Chip({
 }: ChipProps) {
   const theme = useTheme();
 
-  let bgColor = {
+  let bgColor: string = {
     default:   "transparent",
     primary:   "transparent",
     secondary: "transparent",
@@ -84,7 +84,7 @@ export function Chip({
     }[variant];
   }
 
-  let fgColor = {
+  let fgColor: string = {
     default:   theme.textPrimary,
     primary:   theme.textPrimary,
     secondary: theme.textPrimary,
@@ -106,7 +106,7 @@ export function Chip({
 
   const textColor = fgColor;
 
-  let borderColor = {
+  let borderColor: string = {
     default:   theme.border,
     primary:   theme.border,
     secondary: theme.border,
