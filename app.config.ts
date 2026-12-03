@@ -13,6 +13,11 @@ const config: ExpoConfig = {
   android: {
     ...appJson.expo.android,
   } as ExpoConfig['android'],
+  extra: {
+    eas: {
+      projectId: 'aeee4001-7d53-4fe3-af0e-12a364d36f7e',
+    },
+  },
 };
 
 export default config;

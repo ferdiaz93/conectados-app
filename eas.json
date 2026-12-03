@@ -15,6 +15,12 @@
         "buildType": "apk"
       }
     },
+    "dev-client-simulator": {
+      "extends": "dev-client",
+      "ios": {
+        "simulator": true
+      }
+    },
     "development": {
       "environment": "development",
       "autoIncrement": true,
@@ -34,32 +40,6 @@
       "autoIncrement": true,
       "android": {
         "buildType": "app-bundle"
-      }
-    }
-  },
-  "submit": {
-    "base": {
-      "ios": {
-        "appleId": "lucas@hitocean.com",
-        "ascAppId": "6796754093",
-        "appleTeamId": "SLCYWP266Y"
-      }
-    },
-    "development": {
-      "extends": "base"
-    },
-    "staging": {
-      "extends": "base",
-      "android": {
-        "track": "alpha",
-        "releaseStatus": "completed"
-      }
-    },
-    "production": {
-      "extends": "base",
-      "android": {
-        "track": "production",
-        "releaseStatus": "completed"
       }
     }
   }
